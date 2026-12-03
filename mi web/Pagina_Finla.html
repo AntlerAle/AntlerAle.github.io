@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AntlerAle - pagina :3</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=VT323&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="ZeeResizer.png">
+  <style>
+    /* ==========================================================================
+       1. CURSOR PERSONALIZADO Y VARIABLES
+       ========================================================================== */
+    :root {
+      --win-bg: #c0c0c0;
+      --win-light: #ffffff;
+      --win-shadow: #808080;
+      --win-dark: #000000;
+      --win-blue: #000080;
+      --win-blue-grad: linear-gradient(90deg, #000080, #1084d0);
+    }
+
+    @media (pointer: fine) {
+      * {
+        cursor: none !important;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      background-color: #f4f3ff;
+      color: #111111;
+    }
+
+    .font-retro {
+      font-family: 'VT323', monospace;
+    }
+
+    .font-code {
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* ==========================================================================
+       2. FONDO TABLERO DE AJEDREZ CON TRANSICIÓN SUAVE ENTRE PÁGINAS (SIN DESTELLO BLANCO)
+       Usamos dos capas fijas detrás del contenido que hacen crossfade progresivo
+       ========================================================================== */
+    @keyframes moveChessBottomLeft {
+      0% {
+        background-position: 0px 0px;
+      }
+      100% {
+        background-position: -80px 80px;
+      }
+    }
+
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -20;
+      pointer-events: none;
+      background-size: 80px 80px;
+      background-position: 0 0, 0 40px, 40px -40px, -40px 0px;
+      animation: moveChessBottomLeft 4s linear infinite;
+      transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Capa Dreamcore / Sobre mí / Redes */
+    #bg-layer-dreamcore {
+      background-color: #f4f3ff;
+      background-image:
+        linear-gradient(45deg, #dce3ff 25%, transparent 25%),
+        linear-gradient(-45deg, #dce3ff 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #dce3ff 75%),
+        linear-gradient(-45deg, transparent 75%, #dce3ff 75%);
+      opacity: 1;
+    }
+
+    /* Capa Portafolio / Consola */
+    #bg-layer-portfolio {
+      background-color: #090c0f;
+      background-image:
+        linear-gradient(45deg, #131c24 25%, transparent 25%),
+        linear-gradient(-45deg, #131c24 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #131c24 75%),
+        linear-gradient(-45deg, transparent 75%, #131c24 75%);
+      opacity: 0;
+    }
+
+    /* Capa Dibujos (Tono intermedio oscuro coherente con Win98/Dreamcore) */
+    #bg-layer-drawings {
+      background-color: #0d1017;
+      background-image:
+        linear-gradient(45deg, #181e2c 25%, transparent 25%),
+        linear-gradient(-45deg, #181e2c 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #181e2c 75%),
+        linear-gradient(-45deg, transparent 75%, #181e2c 75%);
+      opacity: 0;
+    }
+
+    /* Transición suave de vistas */
+    .page-view-transition {
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       3. ESTILOS DE VENTANAS WINDOWS 95 / 98
+       ========================================================================== */
+    .win98-window {
+      background-color: var(--win-bg);
+      color: #000000;
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-dark);
+      border-bottom: 2px solid var(--win-dark);
+      box-shadow: inset -1px -1px 0px var(--win-shadow), inset 1px 1px 0px #dfdfdf, 4px 4px 14px rgba(0, 0, 0, 0.25);
+      border-radius: 2px;
+    }
+
+    .win98-titlebar {
+      background: var(--win-blue-grad);
+      color: #ffffff;
+      padding: 4px 8px;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .win98-titlebar.dark-mode {
+      background: linear-gradient(90deg, #090d14, #064e3b);
+      color: #ffffff;
+    }
+
+    .win98-btn {
+      background-color: var(--win-bg);
+      color: #000000;
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-dark);
+      border-bottom: 2px solid var(--win-dark);
+      box-shadow: inset -1px -1px 0px var(--win-shadow);
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+
+    .win98-btn:hover {
+      background-color: #d8d8d8;
+    }
+
+    .win98-btn:active {
+      border-top: 2px solid var(--win-dark);
+      border-left: 2px solid var(--win-dark);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      box-shadow: inset 1px 1px 0px var(--win-shadow);
+      transform: translate(1px, 1px);
+    }
+
+    .win98-inset {
+      background-color: #ffffff;
+      color: #111111;
+      border-top: 2px solid var(--win-shadow);
+      border-left: 2px solid var(--win-shadow);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      box-shadow: inset 1px 1px 0px var(--win-dark);
+    }
+
+    /* ==========================================================================
+       4. EFECTO BACKROOMS (KYOMU MÁS OSCURO Y QUIETO, SIN TEMBLAR)
+       ========================================================================== */
+    @keyframes fluorescentFlicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+        filter: brightness(0.85) contrast(1.12);
+      }
+      20%, 24%, 55% {
+        opacity: 0.72;
+        filter: brightness(0.55) contrast(1.3);
+      }
+    }
+
+    .backrooms-flicker {
+      animation: fluorescentFlicker 3.5s infinite;
+    }
+
+    /* Kyomu oscuro integrado en la penumbra de los Backrooms y completamente quieto */
+    .kyomu-backrooms-dark {
+      filter: brightness(0.52) contrast(1.18) saturate(0.75) drop-shadow(0 14px 22px rgba(0, 0, 0, 0.92));
+      transition: filter 0.3s ease, transform 0.25s ease;
+    }
+
+    .kyomu-backrooms-dark:hover {
+      filter: brightness(0.64) contrast(1.15) saturate(0.85) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.95));
+    }
+
+    /* ==========================================================================
+       5. ANIMACIONES PARA LA SECCIÓN DE PORTAFOLIO
+       ========================================================================== */
+    @keyframes windowBootIn {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cmdStaggerIn {
+      0% {
+        opacity: 0;
+        transform: translateX(-14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes terminalBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes previewScanPulse {
+      0% { transform: scale(1.03); filter: brightness(1.25); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+
+    .portfolio-anim-window-1 {
+      animation: windowBootIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .portfolio-anim-window-2 {
+      animation: windowBootIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+    }
+
+    .portfolio-anim-window-3 {
+      animation: windowBootIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+    }
+
+    .cmd-btn-anim {
+      animation: cmdStaggerIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .cmd-btn-anim:hover {
+      transform: translateX(5px);
+      box-shadow: -3px 0 0 #10b981, inset -1px -1px 0px var(--win-shadow);
+    }
+
+    .preview-flash {
+      animation: previewScanPulse 0.28s ease-out;
+    }
+
+    .cursor-block-blink {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background-color: #6ee7b7;
+      vertical-align: middle;
+      margin-left: 3px;
+      animation: terminalBlink 1s infinite;
+    }
+
+    .scattered-item {
+      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease;
+      animation: windowBootIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .scattered-item:hover {
+      transform: scale(1.04) rotate(0deg) !important;
+      z-index: 20;
+    }
+
+    /* ==========================================================================
+       6. ESTÉTICA DE LA ZONA DE DIBUJOS (COHERENTE CON WIN98 Y DREAMCORE)
+       Sin shader ni bordes de TV: ventana clásica de Windows 98 sobre fondo
+       ajedrezado oscuro suave para mantener la identidad visual del sitio.
+       ========================================================================== */
+    .folder-card-win98 {
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease;
+    }
+    .folder-card-win98:hover {
+      transform: translateY(-4px);
+    }
+  </style>
+</head>
+<body class="min-h-screen select-none">
+
+  <!-- CAPAS DE FONDO PARA TRANSICIÓN SUAVE Y PROGRESIVA (SIN PARPADEO BLANCO) -->
+  <div id="bg-layer-dreamcore" class="bg-layer"></div>
+  <div id="bg-layer-portfolio" class="bg-layer"></div>
+  <div id="bg-layer-drawings" class="bg-layer"></div>
+
+  <!-- ==========================================================================
+       CURSOR PERSONALIZADO (IMAGEN PLACEHOLDER DEL MOUSE DE ROBLOX VIEJO)
+       ========================================================================== -->
+  <img 
+    id="custom-roblox-cursor"
+    src="https://cdn.custom-cursor.com/db/26693/roblox-legacy-cursors-2006-2013-pointer.png"
+    alt="Cursor"
+    class="fixed top-0 left-0 w-8 h-8 pointer-events-none z-[9999] hidden md:block select-none"
+    style="transform: translate(-100px, -100px);"
+  />
+
+  <!-- ==========================================================================
+       SONIDO PARA EL EVENTO DE LOS BACKROOMS
+       ========================================================================== -->
+  <!-- <audio id="custom-backrooms-sound" src="assets/sonido_glitch.mp3" preload="auto"></audio> -->
+
+  <!-- ==========================================================================
+       HEADER SUPERIOR (Sobre mí, Portafolio y Redes)
+       ========================================================================== -->
+  <header id="main-header" class="sticky top-0 z-30 bg-[#c0c0c0] border-b-2 border-[#000000] shadow-md px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+    <nav class="flex items-center gap-2">
+      <button id="nav-about" onclick="switchPage('about')" class="win98-btn px-3 py-1.5 bg-white">
+        Sobre mí
+      </button>
+      <button id="nav-portfolio" onclick="switchPage('portfolio')" class="win98-btn px-3 py-1.5">
+        Portafolio
+      </button>
+      <button id="nav-socials" onclick="switchPage('socials')" class="win98-btn px-3 py-1.5">
+        Redes
+      </button>
+    </nav>
+
+    <div class="win98-inset px-3 py-1 text-xs font-code font-bold text-black flex items-center gap-2">
+      <span id="status-led" class="w-2.5 h-2.5 bg-emerald-600 border border-black inline-block transition-colors duration-500"></span>
+      <span id="system-mode-label">SESION: DREAMCORE</span>
+      <span class="text-gray-500">|</span>
+      <span id="win-clock">07:40 AM</span>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       VISTA 1: PÁGINA PRINCIPAL - "SOBRE MÍ"
+       ========================================================================== -->
+  <main id="page-about" class="page-view-transition max-w-6xl mx-auto px-4 py-8 space-y-12">
+
+    <!-- 1. SECCIÓN SUPERIOR: BOYKISSER (2 IMÁGENES SEPARADAS) + SOBRE MÍ -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      
+      <!-- Contenedor Izquierdo: Boykisser con 2 capas de imagen -->
+      <div class="lg:col-span-5 win98-window flex flex-col">
+        <div class="win98-titlebar">
+          <span>boykisser.exe</span>
+          <span class="text-[11px] font-normal">[activo]</span>
+        </div>
+        <div class="p-4 flex-1 flex flex-col items-center justify-center bg-white m-1.5 win98-inset relative overflow-hidden">
+          <div id="boykisser-stage" class="relative w-60 h-60 flex items-center justify-center">
+            <img 
+              id="img-boykisser-cuerpo"
+              src="boyboy.png"
+              alt="Boykisser cuerpo"
+              class="w-full h-full object-contain pointer-events-none select-none"
+            />
+            <img 
+              id="img-boykisser-ojos"
+              src="kiser.png"
+              alt="Boykisser ojos"
+              class="absolute pointer-events-none select-none transition-transform duration-75 ease-out"
+            />
+          </div>
+
+          <p class="text-xs font-code font-bold text-gray-800 mt-2 text-center">
+            miau miau miau miau
+          </p>
+        </div>
+      </div>
+
+      <!-- Contenedor Derecho: Perfil personal -->
+      <div class="lg:col-span-7 win98-window flex flex-col">
+        <div class="win98-titlebar">
+          <span>notas_personales.txt</span>
+          <span class="text-[11px] font-normal">solo lectura</span>
+        </div>
+        <div class="p-6 m-1.5 win98-inset flex-1 flex flex-col justify-between bg-white">
+          <div>
+            <p class="text-xs font-code font-bold text-indigo-900 mb-2">
+              // Portafolio no Profesional.
+            </p>
+
+            <h1 class="text-3xl sm:text-4xl font-bold text-black tracking-tight mb-3">
+              Hola, soy <span class="text-indigo-800">AntlerAle</span>
+            </h1>
+
+            <div class="flex flex-wrap gap-2 my-4 font-code text-xs sm:text-sm font-bold">
+              <span class="px-2.5 py-1 bg-indigo-100 border border-indigo-400 text-black">Desarrollador</span>
+              <span class="px-2.5 py-1 bg-purple-100 border border-purple-400 text-black">Programador</span>
+              <span class="px-2.5 py-1 bg-pink-100 border border-pink-400 text-black">Escritor</span>
+              <span class="px-2.5 py-1 bg-sky-100 border border-sky-400 text-black">Músico</span>
+              <span class="px-2.5 py-1 bg-emerald-100 border border-emerald-400 text-black">Animador 2D/3D</span>
+            </div>
+
+            <div class="space-y-3 text-gray-900 leading-relaxed text-sm sm:text-base mt-3">
+              <p>
+                esta pagina es mi biografia y mi portafolio, soy desarrollador y internauto sin cerebro promedio, a veces me tomo todo a broma y a veces doy el 100 de mi cuando hace falta miau.
+              </p>
+              <p>
+                soy alguien tranquilo y poco problematico, el cual disfruta de no hacer mucho o de pasar el tiempo haciendo actividades poco "divertidas" siempre he sido alguien que le gusta hacer cosas aburridas, talvez por eso tengo tanta paciencia.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-gray-300 flex items-center justify-between text-xs font-code font-bold text-gray-800">
+            <span>C:\USUARIOS\YO\SOBRE_MI.TXT</span>
+            <span>ultima edición: hoy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECCIÓN MEDIA: GALERÍA EN VENTANAS WIN98 + CLIP DE AYUDA Y KYOMU -->
+    <section class="space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-black bg-white px-4 py-1.5 border-2 border-black shadow-sm inline-block">
+          Cosas :3
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+        
+        <!-- VENTANA FOTO 1 + CLIP DE AYUDA -->
+        <div class="space-y-3">
+          <div class="win98-window">
+            <div class="win98-titlebar">
+              <span>Conciertos.jpg</span>
+            </div>
+            <div class="p-2 m-1 win98-inset bg-gray-100">
+              <img 
+                src="concierto.jpg" 
+                alt="Foto 1" 
+                class="w-full h-48 object-cover border border-gray-400"
+              />
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 bg-[#ffffd6] border-2 border-black rounded-lg p-3 shadow-md">
+            <img 
+              id="img-clip-ayuda"
+              src="https://www.foxdeploy.com/assets/images/2016/04/images/clippy.png"
+              alt="Clip de ayuda"
+              class="w-12 h-14 object-contain shrink-0"
+            />
+            <div class="text-xs text-black leading-snug">
+              <p class="font-bold text-black mb-1">Clip de ayuda:</p>
+              <p id="clippy-quote-main" class="font-medium">"Estas ventanas guardan momentos que no quiero olvidar. Puedes hacer clic aquí si quieres leer otro comentario."</p>
+              <button onclick="nextClippyQuote()" class="mt-1.5 text-[11px] underline text-blue-900 font-bold">Siguiente nota &gt;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VENTANA FOTO 2 -->
+        <div class="space-y-3 md:mt-6">
+          <div class="win98-window">
+            <div class="win98-titlebar">
+              <span>jugando.jpg</span>
+            </div>
+            <div class="p-2 m-1 win98-inset bg-gray-100">
+              <img 
+                src="slendytubbies.png" 
+                alt="Foto 2" 
+                class="w-70 h-48 object-cover border border-gray-400"
+              />
+            </div>
+          </div>
+          <div class="win98-window p-2.5 text-xs font-code font-bold text-black">
+            simplemente jugando un rato, no sabia que poner jajhsda
+          </div>
+        </div>
+
+        <!-- VENTANA FOTO 3 + KYOMU -->
+        <div class="space-y-3">
+          <div class="win98-window">
+            <div class="win98-titlebar">
+              <span>Trabajando.png</span>
+            </div>
+            <div class="p-2 m-1 win98-inset bg-gray-100">
+              <img 
+                src="capturaa.png" 
+                alt="Foto 3" 
+                class="w-full h-48 object-cover border border-gray-400"
+              />
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 bg-[#151230] text-white border-2 border-black rounded-lg p-3 shadow-md">
+            <img 
+              id="img-kyomu-normal"
+              src="meeee.png"
+              alt="Kyomu" 
+              class="w-20 h-20 border-indigo-300 object-cover shrink-0"
+            />
+            <div class="text-xs leading-snug">
+              <p class="font-bold text-amber-300 mb-1">Kyomu:</p>
+              <p id="kyomu-quote-main" class="text-white">"Aquí arriba todo se siente calmado, como flotar en agua tibia. pero siento que el suelo no es tan firme ahora..."</p>
+              <button onclick="nextKyomuQuote()" class="mt-1.5 text-[11px] underline text-pink-200 font-bold">Seguir hablando &gt;</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. SECCIÓN INFERIOR: VIDEO DE YOUTUBE + DIARIO CON PALABRA "realidad" BIEN ESCONDIDA -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch pb-10">
+      
+      <!-- Izquierda: Video de YouTube en ventana Win98 (URL en formato embed correcto) -->
+      <div class="lg:col-span-7 win98-window flex flex-col">
+        <div class="win98-titlebar">
+          <span>reproductor.exe - YouTube</span>
+        </div>
+        <div class="p-2 m-1.5 win98-inset bg-black flex-1 flex flex-col justify-center">
+          <div class="relative w-full aspect-video">
+            <iframe 
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/PWa8leKllq4" 
+              title="Video" 
+              frameborder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="px-3 py-1.5 text-xs font-code font-bold text-black flex justify-between">
+          <span>senal de video activa</span>
+          <span>44.1kHz</span>
+        </div>
+      </div>
+
+      <!-- Derecha: Diario con "realidad" totalmente camuflada en el texto -->
+      <div class="lg:col-span-5 win98-window flex flex-col">
+        <div class="win98-titlebar">
+          <span>diario_abierto.txt</span>
+        </div>
+        <div class="p-5 m-1.5 win98-inset flex-1 flex flex-col justify-between bg-white">
+          <div class="space-y-3 text-sm text-black leading-relaxed">
+            <h3 class="font-bold text-base text-black border-b-2 border-gray-300 pb-1">
+              Sobre lo que hago y lo que sueño
+            </h3>
+            <p>
+              A veces me quedo hasta tarde ajustando detalles que nadie más va a notar, solo porque me gusta cómo se sienten. Crear cosas pequeñas en internet es mi forma de dejar una marca tranquila.
+            </p>
+            <p>
+              Pero cuando llevas demasiadas horas mirando la pantalla en silencio, empiezas a dudar de los bordes de la 
+              <!-- PALABRA "realidad" CAMUFLADA: sin fondo amarillo, sin borde y sin subrayado obvio -->
+              <span 
+                onclick="triggerBackroomsEvent()" 
+                role="button"
+                class="text-inherit font-normal hover:text-indigo-950 transition-colors duration-300">realidad</span>
+              y de qué pasaría si un día simplemente atravesaras el suelo.
+            </p>
+          </div>
+
+          <div class="mt-4 p-2.5 bg-gray-200 border border-gray-400 text-xs font-code font-bold text-black">
+            nota: lee con calma entre líneas.
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       VISTA 2: PÁGINA "REDES" (Lista con todas tus redes sociales e iconos)
+       ========================================================================== -->
+  <section id="page-socials" class="page-view-transition hidden max-w-4xl mx-auto px-4 py-10 space-y-6">
+    <div class="win98-window portfolio-anim-window-1">
+      <div class="win98-titlebar">
+        <span>C:\USUARIOS\ANTLERALE\REDES_SOCIALES.EXE</span>
+        <span class="text-[11px] font-normal">enlaces directos</span>
+      </div>
+
+      <div class="p-6 m-1.5 win98-inset bg-white space-y-6">
+        <div class="border-b-2 border-gray-200 pb-3">
+          <p class="text-xs font-code font-bold text-indigo-800">// Donde encontrarme</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-black mt-1">Mis Redes Sociales</h2>
+          <p class="text-sm text-gray-800 mt-1">
+            Aquí están todas mis cuentas oficiales por si quieres ver lo que subo, escuchar música, revisar código o escribirme.
+          </p>
+        </div>
+
+        <!-- Lista de redes generada desde SOCIAL_LINKS al inicio del script -->
+        <div id="socials-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+        <div class="pt-3 border-t border-gray-300 flex items-center justify-between text-xs font-code font-bold text-gray-700">
+          <span>estado: en linea</span>
+          <span>haz clic en cualquier tarjeta para abrir</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       PANTALLA SECRETA: BACKROOMS + KYOMU OSCURO Y QUIETO (TAMAÑO CONFIGURABLE)
+       ========================================================================== -->
+  <div id="backrooms-overlay" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-[#141104] p-4 overflow-hidden transition-opacity duration-500">
+    
+    <!-- FONDO BACKROOMS -->
+    <img 
+      id="img-backrooms-fondo"
+      src="https://cdn.pixabay.com/photo/2022/05/12/06/30/backrooms-7190879_1280.jpg"
+      alt="Fondo Backrooms" 
+      class="absolute inset-0 w-full h-full object-cover -z-10 backrooms-flicker"
+    />
+
+    <!-- Viñeta oscura ambiental para integrar mejor a Kyomu -->
+    <div class="absolute inset-0 pointer-events-none -z-10 bg-[radial-gradient(circle_at_center,transparent_25%,rgba(0,0,0,0.78)_100%)]"></div>
+
+    <!-- KYOMU EN LOS BACKROOMS:
+         - Sin animación de temblor
+         - Oscurecido con .kyomu-backrooms-dark
+         - Tamaño y posición controlables desde KYOMU_BACKROOMS_CONFIG en el <script> -->
+    <div id="kyomu-scared-container" onclick="triggerKyomuExistentialCrisis()" role="button" class="absolute flex flex-col items-center">
+      <img 
+        id="img-kyomu-backrooms"
+        src="kyomuuuu.png" 
+        alt="Kyomu en los Backrooms" 
+        class="object-contain kyomu-backrooms-dark"
+      />
+    </div>
+
+    <!-- VENTANA WINDOWS 98 CON LA FRASE "acaso yo existo" -->
+    <div id="kyomu-exist-dialog" class="hidden fixed z-60 win98-window w-80 sm:w-96 shadow-2xl">
+      <div class="win98-titlebar !bg-gradient-to-r !from-red-950 !to-black">
+        <span>sistema_desconocido.exe</span>
+      </div>
+      <div class="p-6 bg-[#c0c0c0] flex items-center gap-4">
+        <div class="w-9 h-9 bg-red-800 text-white font-bold flex items-center justify-center text-lg border-2 border-black shrink-0 font-code">
+          !
+        </div>
+        <p class="font-code font-bold text-lg text-black tracking-wide">
+          acaso yo existo?... que se supone que soy?...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       VISTA 3: PÁGINA SECUNDARIA - "PORTAFOLIO" (CON ANIMACIONES)
+       ========================================================================== -->
+  <section id="page-portfolio" class="page-view-transition hidden h-[calc(100vh-48px)] w-full overflow-hidden relative flex flex-col justify-between p-4 sm:p-6">
+    
+    <!-- SUB-VISTA A: TERMINAL Y COMANDOS EN PANTALLA -->
+    <div id="portfolio-terminal-view" class="w-full h-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-center overflow-hidden">
+      
+      <!-- Panel Izquierdo: Terminal animada -->
+      <div class="lg:col-span-7 win98-window h-[82vh] max-h-[620px] flex flex-col portfolio-anim-window-1">
+        <div class="win98-titlebar dark-mode">
+          <span>C:\PORTAFOLIO\CONSOLA.EXE</span>
+          <button onclick="switchPage('about')" class="win98-btn px-2 py-0 text-[11px]" title="Cerrar terminal">[X]</button>
+        </div>
+
+        <div class="flex-1 bg-[#050807] text-[#6ee7b7] font-code p-4 m-1.5 win98-inset flex flex-col justify-between overflow-hidden">
+          <div id="terminal-output" class="space-y-2 text-xs sm:text-sm overflow-y-auto pr-1 leading-relaxed">
+            <p class="text-white font-bold">MS-DOS Prompt // Archivo de trabajo</p>
+            <p class="text-gray-200">Listo para recibir ordenes.<span class="cursor-block-blink"></span></p>
+            <p class="text-[#5cff9d] pt-1">
+              &gt; Pasa el cursor sobre los comandos de la derecha para ver una muestra, o haz clic / escribelos abajo para abrirlos:
+            </p>
+          </div>
+
+          <form onsubmit="handleTerminalCommand(event)" class="mt-3 pt-2 border-t border-emerald-700 flex items-center gap-2">
+            <span class="text-white font-bold text-sm">C:\DEV&gt;</span>
+            <input 
+              id="terminal-input" 
+              type="text" 
+              autocomplete="off"
+              placeholder="modelaje3d, dibujos, juegos, musica..."
+              class="bg-transparent border-none outline-none text-white font-code text-xs sm:text-sm flex-1 placeholder-gray-400"
+            />
+            <button type="submit" class="win98-btn text-xs px-2.5 py-1">Enter</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Panel Derecho: Comandos animados + Ventana Win98 de Preview -->
+      <div class="lg:col-span-5 flex flex-col gap-4 h-[82vh] max-h-[620px] justify-between">
+        
+        <div class="win98-window p-3 portfolio-anim-window-2">
+          <div class="win98-titlebar dark-mode mb-2">
+            <span>comandos.bat</span>
+          </div>
+          <p class="text-xs text-black font-bold mb-2 font-code">
+            hover: previsualizar | clic: abrir
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <button 
+              style="animation-delay: 0.12s"
+              onmouseenter="previewCommand('modelaje3d')" 
+              onclick="executeCommand('modelaje3d')"
+              class="win98-btn cmd-btn-anim text-left px-3 py-2 font-code text-xs sm:text-sm flex items-center justify-between hover:bg-emerald-100">
+              <span>&gt; modelaje 3d</span>
+              <span>[3D]</span>
+            </button>
+
+            <button 
+              style="animation-delay: 0.18s"
+              onmouseenter="previewCommand('dibujos')" 
+              onclick="executeCommand('dibujos')"
+              class="win98-btn cmd-btn-anim text-left px-3 py-2 font-code text-xs sm:text-sm flex items-center justify-between hover:bg-emerald-100">
+              <span>&gt; dibujos</span>
+              <span>[IMG]</span>
+            </button>
+
+            <button 
+              style="animation-delay: 0.24s"
+              onmouseenter="previewCommand('juegos')" 
+              onclick="executeCommand('juegos')"
+              class="win98-btn cmd-btn-anim text-left px-3 py-2 font-code text-xs sm:text-sm flex items-center justify-between hover:bg-emerald-100">
+              <span>&gt; juegos</span>
+              <span>[EXE]</span>
+            </button>
+
+            <button 
+              style="animation-delay: 0.30s"
+              onmouseenter="previewCommand('musica')" 
+              onclick="executeCommand('musica')"
+              class="win98-btn cmd-btn-anim text-left px-3 py-2 font-code text-xs sm:text-sm flex items-center justify-between hover:bg-emerald-100">
+              <span>&gt; musica</span>
+              <span>[WAV]</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ventana Win98 de vista previa al pasar el mouse -->
+        <div id="command-preview-window" class="win98-window flex-1 flex flex-col portfolio-anim-window-3">
+          <div class="win98-titlebar">
+            <span id="preview-win-title">vista_previa.exe</span>
+          </div>
+          <div class="p-3 m-1.5 win98-inset flex-1 flex flex-col justify-between bg-white">
+            <div class="w-full h-36 sm:h-44 bg-black overflow-hidden border border-black flex items-center justify-center">
+              <img 
+                id="preview-win-img" 
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='300' viewBox='0 0 500 300'%3E%3Crect width='500' height='300' fill='%23090d0b'/%3E%3Ctext x='250' y='155' font-family='monospace' font-size='15' font-weight='bold' fill='%236ee7b7' text-anchor='middle'%3E[SELECCIONA UN COMANDO]%3C/text%3E%3C/svg%3E" 
+                alt="Vista previa" 
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="mt-2">
+              <h4 id="preview-win-heading" class="font-code font-bold text-sm text-black">
+                Sin comando seleccionado
+              </h4>
+              <p id="preview-win-desc" class="text-xs text-gray-900 mt-1 leading-relaxed font-medium">
+                Pasa el mouse sobre alguno de los botones de arriba para ver de qué trata esa carpeta antes de entrar.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         SUB-VISTA B: MODELAJE 3D / JUEGOS / MÚSICA
+         ======================================================================== -->
+    <div id="portfolio-scattered-view" class="hidden fixed inset-0 top-[48px] z-20 bg-[#080b0e]/95 overflow-y-auto p-6 sm:p-10 text-white transition-opacity duration-300">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-emerald-500/40">
+          <div>
+            <span class="text-xs font-code font-bold text-emerald-300">Archivo abierto</span>
+            <h2 id="scattered-page-title" class="text-2xl sm:text-3xl font-bold text-white font-code mt-1">
+              /modelaje_3d
+            </h2>
+          </div>
+          <button onclick="closePortfolioSubView()" class="win98-btn px-4 py-2 text-black">
+            &lt; Volver a la terminal
+          </button>
+        </div>
+
+        <div id="scattered-content-container" class="space-y-16 pb-16"></div>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         SUB-VISTA C: ZONA DE DIBUJOS (ESTÉTICA COHERENTE WIN98 + DREAMCORE)
+         Sin shader ni bordes de televisor: ventana exploradora clásica de Windows 98
+         integrada con la estética de toda la página.
+         ======================================================================== -->
+    <div id="portfolio-drawings-crt" class="hidden fixed inset-0 top-[48px] z-20 overflow-y-auto p-4 sm:p-8 flex items-center justify-center">
+      
+      <div class="win98-window w-full max-w-4xl portfolio-anim-window-1">
+        <div class="win98-titlebar">
+          <span>C:\PORTAFOLIO\GALERIA_DIBUJOS.EXE</span>
+          <button onclick="closePortfolioSubView()" class="win98-btn px-2.5 py-0 text-xs">[X]</button>
+        </div>
+
+        <!-- Barra de menú estilo explorador Win98 -->
+        <div class="px-3 py-1.5 bg-[#c0c0c0] border-b border-gray-400 flex flex-wrap items-center justify-between gap-2 text-xs font-code text-black">
+          <span>Archivo &nbsp; Edicion &nbsp; Ver &nbsp; Carpetas</span>
+        </div>
+
+        <!-- Interior estilo explorador de archivos Win98 -->
+        <div class="m-1.5 p-6 sm:p-8 win98-inset bg-[#f8f9ff] flex flex-col justify-between min-h-[420px]">
+          
+          <div class="mb-6 border-b border-indigo-200 pb-3">
+            <p class="text-xs font-code font-bold text-indigo-800">// Archivo de ilustraciones</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-black mt-0.5">Selecciona una carpeta para explorar</h2>
+          </div>
+
+          <!-- LAS 3 CARPETAS CON ESTÉTICA WIN98 LIMPIA -->
+          <div class="my-auto grid grid-cols-1 sm:grid-cols-3 gap-6">
+            
+            <!-- Carpeta 1: Arte Animado -->
+            <button onclick="openDrawingFolder('animado')" class="folder-card-win98 group flex flex-col items-center gap-3 p-5 bg-white hover:bg-indigo-50 border-2 border-gray-300 hover:border-indigo-600 shadow-sm">
+              <img 
+                id="folder-icon-1"
+                src="https://static.wikia.nocookie.net/logopedia/images/3/33/Windows_Folder_1998_open.svg/revision/latest/scale-to-width-down/250?cb=20231214160901"
+                alt="Carpeta Arte Animado"
+                class="w-20 h-16 object-contain group-hover:scale-105 transition-transform"
+              />
+              <span class="font-code text-black font-bold text-sm px-2.5 py-0.5 group-hover:bg-[#000080] group-hover:text-white transition-colors">
+                Arte Animado
+              </span>
+              <span class="text-[11px] text-gray-600 font-code">animaciones y loops</span>
+            </button>
+
+            <!-- Carpeta 2: Arte Furry -->
+            <button onclick="openDrawingFolder('furry')" class="folder-card-win98 group flex flex-col items-center gap-3 p-5 bg-white hover:bg-indigo-50 border-2 border-gray-300 hover:border-indigo-600 shadow-sm">
+              <img 
+                id="folder-icon-2"
+                src="https://static.wikia.nocookie.net/logopedia/images/3/33/Windows_Folder_1998_open.svg/revision/latest/scale-to-width-down/250?cb=20231214160901"
+                alt="Carpeta Arte Furry"
+                class="w-20 h-16 object-contain group-hover:scale-105 transition-transform"
+              />
+              <span class="font-code text-black font-bold text-sm px-2.5 py-0.5 group-hover:bg-[#000080] group-hover:text-white transition-colors">
+                Arte Furry
+              </span>
+              <span class="text-[11px] text-gray-600 font-code">personajes y bocetos</span>
+            </button>
+
+            <!-- Carpeta 3: Arte en Juegos -->
+            <button onclick="openDrawingFolder('juegos')" class="folder-card-win98 group flex flex-col items-center gap-3 p-5 bg-white hover:bg-indigo-50 border-2 border-gray-300 hover:border-indigo-600 shadow-sm">
+              <img 
+                id="folder-icon-3"
+                src="https://static.wikia.nocookie.net/logopedia/images/3/33/Windows_Folder_1998_open.svg/revision/latest/scale-to-width-down/250?cb=20231214160901"
+                alt="Carpeta Arte en Juegos"
+                class="w-20 h-16 object-contain group-hover:scale-105 transition-transform"
+              />
+              <span class="font-code text-black font-bold text-sm px-2.5 py-0.5 group-hover:bg-[#000080] group-hover:text-white transition-colors">
+                Arte en Juegos
+              </span>
+              <span class="text-[11px] text-gray-600 font-code">sprites y conceptos</span>
+            </button>
+
+          </div>
+
+          <div class="mt-6 pt-3 border-t border-gray-300 flex items-center justify-between font-code font-bold text-xs text-gray-700">
+            <span>3 carpetas disponibles</span>
+            <span>usa mouse o flechas del teclado dentro del visor</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- VENTANA WINDOWS 98 VISOR DE DIBUJOS -->
+      <div id="drawing-viewer-window" class="hidden fixed inset-0 z-30 flex items-center justify-center p-6 sm:p-10 bg-black/65">
+        <div class="win98-window w-full max-w-2xl relative portfolio-anim-window-1">
+          <div class="win98-titlebar">
+            <span id="viewer-folder-title">Visor.exe</span>
+            <button onclick="closeDrawingViewer()" class="win98-btn px-2 py-0 text-xs">[X]</button>
+          </div>
+
+          <div class="p-3 m-1.5 win98-inset bg-[#11131a] flex flex-col items-center">
+            <div class="w-full h-64 sm:h-80 flex items-center justify-center overflow-hidden bg-black border border-gray-600">
+              <img id="viewer-current-img" src="" alt="Dibujo" class="max-h-full max-w-full object-contain" />
+            </div>
+
+            <div class="w-full flex items-center justify-between text-xs font-code font-bold text-white mt-2 px-1">
+              <span id="viewer-img-caption">Titulo</span>
+              <span id="viewer-img-counter" class="text-indigo-300">1 / 3</span>
+            </div>
+          </div>
+
+          <div class="px-3 pb-3 flex items-center justify-between gap-2">
+            <button onclick="changeDrawing(-1)" class="win98-btn px-4 py-1.5">
+              &lt; Anterior
+            </button>
+            <span class="text-[11px] font-code font-bold text-black hidden sm:inline">
+              teclado: flecha izq / flecha der
+            </span>
+            <button onclick="changeDrawing(1)" class="win98-btn px-4 py-1.5">
+              Siguiente &gt;
+            </button>
+          </div>
+
+          <!-- CLIP DE AYUDA QUE APARECE EN ALGUNAS IMÁGENES -->
+          <div id="viewer-clippy-box" class="hidden sm:flex items-center gap-2 bg-[#ffffd6] border-2 border-black rounded-lg p-2.5 shadow-xl sm:absolute sm:-bottom-6 sm:-right-6 max-w-xs mt-2 sm:mt-0">
+            <img 
+              src="https://www.foxdeploy.com/assets/images/2016/04/images/clippy.png"
+              alt="Clip"
+              class="w-10 h-12 object-contain shrink-0"
+            />
+            <p id="viewer-clippy-text" class="text-[11px] text-black leading-tight font-bold">
+              Nota sobre este dibujo.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: CONFIGURACIÓN DE TAMAÑO/POSICIÓN, REDES Y NAVEGACIÓN SUAVE
+       ========================================================================== -->
+  <script>
+    /* ==========================================================================
+       1. CONFIGURACIÓN DEL PIVOTE DEL BOYKISSER
+       ========================================================================== */
+    const BOYKISSER_CONFIG = {
+      pivotX: 50,
+      pivotY: 48,
+      eyesWidth: "70%",
+      maxOffsetX: 3,
+      maxOffsetY: 3
+    };
+
+    const eyesImgEl = document.getElementById('img-boykisser-ojos');
+    function applyBoykisserPivot(offsetX = 0, offsetY = 0) {
+      if (!eyesImgEl) return;
+      eyesImgEl.style.width = BOYKISSER_CONFIG.eyesWidth;
+      eyesImgEl.style.left = `${BOYKISSER_CONFIG.pivotX}%`;
+      eyesImgEl.style.top = `${BOYKISSER_CONFIG.pivotY}%`;
+      eyesImgEl.style.transform = `translate(calc(-50% + ${offsetX}px), calc(-50% + ${offsetY}px))`;
+    }
+    applyBoykisserPivot(0, 0);
+
+    /* ==========================================================================
+       2. CONFIGURACIÓN DE TAMAÑO Y POSICIÓN DE KYOMU EN LOS BACKROOMS
+       Cambia aquí width, top o left para hacerlo más grande, más chico o moverlo
+       ========================================================================== */
+    const KYOMU_BACKROOMS_CONFIG = {
+      width: "260px",   // Cambia el tamaño aquí (ej: "180px", "320px", "28vw")
+      top: "56%",       // Posición vertical en la pantalla (ej: "50%", "65%")
+      left: "50%"       // Posición horizontal en la pantalla (ej: "35%", "70%")
+    };
+
+    function applyKyomuBackroomsLayout() {
+      const container = document.getElementById('kyomu-scared-container');
+      const img = document.getElementById('img-kyomu-backrooms');
+      if (!container || !img) return;
+      container.style.top = KYOMU_BACKROOMS_CONFIG.top;
+      container.style.left = KYOMU_BACKROOMS_CONFIG.left;
+      container.style.transform = "translate(-50%, -50%)";
+      img.style.width = KYOMU_BACKROOMS_CONFIG.width;
+      img.style.height = "auto";
+    }
+    applyKyomuBackroomsLayout();
+
+    /* ==========================================================================
+       3. CONFIGURACIÓN DE TUS REDES SOCIALES (EDITA AQUÍ TUS ENLACES Y USUARIOS)
+       Cada red incluye su icono SVG vectorial limpio y su enlace
+       ========================================================================== */
+    const SOCIAL_LINKS = [
+      {
+        name: "YouTube",
+        handle: "@AleCutie",
+        desc: "Videos random y gameplays",
+        url: "https://www.youtube.com/@AleCutie",
+        accent: "#dc2626",
+        iconSvg: `<svg viewBox="0 0 24 24" class="w-6 h-6 fill-current"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>`
+      },
+      {
+        name: "Discord",
+        handle: "AntlerAle",
+        desc: "Para charlar, colaborar en mods o proyectos.",
+        url: "https://discord.com/users/1514619025890480283",
+        accent: "#4f46e5",
+        iconSvg: `<svg viewBox="0 0 24 24" class="w-6 h-6 fill-current"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3a13.4 13.4 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0A13.4 13.4 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9-.2 13.5.2 17.9a20 20 0 0 0 6.1 3.1 14.5 14.5 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 11.8 0l.5.4a12.8 12.8 0 0 1-2 .9 14.5 14.5 0 0 0 1.3 2.1 20 20 0 0 0 6.1-3.1c.5-5.1-.8-9.5-3.5-13.5zM8.5 15.2c-1.2 0-2.2-1.1-2.2-2.4 0-1.4 1-2.5 2.2-2.5s2.2 1.1 2.2 2.5c0 1.3-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4 0-1.4 1-2.5 2.2-2.5s2.2 1.1 2.2 2.5c0 1.3-1 2.4-2.2 2.4z"/></svg>`
+      },
+      {
+        name: "X / Twitter",
+        handle: "@AntlerAle",
+        desc: "Avances sueltos, dibujos y pensamientos.",
+        url: "https://x.com/AntlerAle",
+        accent: "#111111",
+        iconSvg: `<svg viewBox="0 0 24 24" class="w-6 h-6 fill-current"><path d="M18.2 2.25h3.5l-7.6 8.7 9 11.8h-7l-5.5-7.2-6.3 7.2H.8l8.1-9.3L.3 2.25h7.2l5 6.6 5.7-6.6zm-1.2 18.4h1.9L6.4 4.2H4.3l12.7 16.45z"/></svg>`
+      },
+      {
+        name: "GitHub",
+        handle: "AntlerAle",
+        desc: "Repositorios, herramientas y código abierto.",
+        url: "https://github.com",
+        accent: "#1f2937",
+        iconSvg: `<svg viewBox="0 0 24 24" class="w-6 h-6 fill-current"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>`
+      },
+      {
+        name: "Roblox",
+        handle: "AntlerAle",
+        desc: "Experiencias, prototipos y juegos.",
+        url: "https://www.roblox.com/share?code=d3cbec262d1d3448abf5862233de028a&type=Profile&source=ProfileShare&stamp=1796305207322",
+        accent: "#0f172a",
+        iconSvg: `<svg viewBox="0 0 24 24" class="w-6 h-6 fill-current"><path d="M5.1 1.5 1.5 18.9l17.4 3.6 3.6-17.4L5.1 1.5zm8.7 12.3-3.6-.7.7-3.6 3.6.7-.7 3.6z"/></svg>`
+      },
+      {
+        name: "GameBanana / Itch.io",
+        handle: "AntlerAle",
+        desc: "Mods, juegos indie y descargas.",
+        url: "https://itch.io",
+        accent: "#be123c",
+        iconSvg: `<svg viewBox="0 0 24 24" class="w-6 h-6 fill-current"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm3 3v2H5v2h2v2h2v-2h2v-2H9V9H7zm9 1a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm2.5 2.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>`
+      }
+    ];
+
+    function renderSocialsList() {
+      const container = document.getElementById('socials-list-container');
+      if (!container) return;
+      container.innerHTML = "";
+
+      SOCIAL_LINKS.forEach((net, idx) => {
+        const card = document.createElement('a');
+        card.href = net.url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+        card.style.animationDelay = `${idx * 0.06}s`;
+        card.className = "cmd-btn-anim flex items-center gap-4 p-3.5 bg-[#f4f5ff] hover:bg-indigo-100 border-2 border-black shadow-[3px_3px_0px_#000000] transition-colors";
+
+        card.innerHTML = `
+          <div class="w-12 h-12 flex items-center justify-center text-white border-2 border-black shrink-0" style="background-color: ${net.accent};">
+            ${net.iconSvg}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-base text-black">${net.name}</span>
+              <span class="font-code text-xs font-bold text-indigo-900 truncate">${net.handle}</span>
+            </div>
+            <p class="text-xs text-gray-800 mt-0.5 leading-snug">${net.desc}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+    renderSocialsList();
+
+    /* ==========================================================================
+       4. CONFIGURACIÓN DE VISTAS PREVIAS, MODELAJE 3D Y CARPETAS DE DIBUJOS
+       ========================================================================== */
+    const COMMAND_PREVIEWS = {
+      modelaje3d: {
+        title: "modelaje3d.exe",
+        heading: "Modelaje 3D y Renders",
+        desc: "Modelos tridimensionales, props low-poly y escenarios sueltos sin ventanas.",
+        img: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='300' viewBox='0 0 500 300'%3E%3Crect width='500' height='300' fill='%230f172a'/%3E%3Ctext x='250' y='155' font-family='monospace' font-size='16' font-weight='bold' fill='%237dd3fc' text-anchor='middle'%3E[PREVIEW MODELAJE 3D]%3C/text%3E%3C/svg%3E"
+      },
+      dibujos: {
+        title: "galeria_dibujos.exe",
+        heading: "Carpeta de Dibujos",
+        desc: "Explorador con tus carpetas de Arte Animado, Arte Furry y Arte en Juegos.",
+        img: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='300' viewBox='0 0 500 300'%3E%3Crect width='500' height='300' fill='%231e1b4b'/%3E%3Ctext x='250' y='155' font-family='monospace' font-size='16' font-weight='bold' fill='%23c7d2fe' text-anchor='middle'%3E[PREVIEW GALERIA DIBUJOS]%3C/text%3E%3C/svg%3E"
+      },
+      juegos: {
+        title: "juegos.exe",
+        heading: "Juegos y Prototipos",
+        desc: "Capturas, pruebas de mecánicas y juegos en los que he trabajado.",
+        img: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='300' viewBox='0 0 500 300'%3E%3Crect width='500' height='300' fill='%231e1b4b'/%3E%3Ctext x='250' y='155' font-family='monospace' font-size='16' font-weight='bold' fill='%23c4b5fd' text-anchor='middle'%3E[PREVIEW VIDEOJUEGOS]%3C/text%3E%3C/svg%3E"
+      },
+      musica: {
+        title: "musica.wav",
+        heading: "Música y Sonido",
+        desc: "Pistas ambientales, temas sueltos y experimentos sonoros.",
+        img: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='300' viewBox='0 0 500 300'%3E%3Crect width='500' height='300' fill='%2331102f'/%3E%3Ctext x='250' y='155' font-family='monospace' font-size='16' font-weight='bold' fill='%23f9a8d4' text-anchor='middle'%3E[PREVIEW MUSICA]%3C/text%3E%3C/svg%3E"
+      }
+    };
+
+    const SCATTERED_SECTIONS = {
+      modelaje3d: {
+        commandTitle: "/portafolio/modelaje_3d",
+        categories: [
+          {
+            name: "Categoria 01 // Personajes y Criaturas 3D",
+            items: [
+              {
+                type: "image",
+                src: "iseeyuu.png",
+                caption: "Modelo low-poly sobre Slendytubbies ya texturizado",
+                tilt: "-2deg"
+              },
+              {
+                type: "image",
+                src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='360' viewBox='0 0 380 360'%3E%3Crect width='380' height='360' fill='%230f172a'/%3E%3Ctext x='190' y='185' font-family='monospace' font-size='15' font-weight='bold' fill='%23a5b4fc' text-anchor='middle'%3E[GIF TURNTABLE 3D]%3C/text%3E%3C/svg%3E",
+                caption: "Vista giratoria en Blender.",
+                tilt: "2.5deg"
+              },
+              {
+                type: "video",
+                src: "",
+                caption: "Prueba de rigging y movimiento.",
+                tilt: "-1.5deg"
+              }
+            ]
+          },
+          {
+            name: "Categoria 02 // Escenarios y Objetos",
+            items: [
+              {
+                type: "image",
+                src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='300' viewBox='0 0 460 300'%3E%3Crect width='460' height='300' fill='%23172554'/%3E%3Ctext x='230' y='155' font-family='monospace' font-size='15' font-weight='bold' fill='%2393c5fd' text-anchor='middle'%3E[ESCENARIO 3D]%3C/text%3E%3C/svg%3E",
+                caption: "Habitacion cerrada con iluminacion suave.",
+                tilt: "1.5deg"
+              },
+              {
+                type: "image",
+                src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='300' viewBox='0 0 360 300'%3E%3Crect width='360' height='300' fill='%231e1b4b'/%3E%3Ctext x='180' y='155' font-family='monospace' font-size='15' font-weight='bold' fill='%23c4b5fd' text-anchor='middle'%3E[PROP MONITOR CRT]%3C/text%3E%3C/svg%3E",
+                caption: "Monitor viejo modelado para escena.",
+                tilt: "-2.5deg"
+              }
+            ]
+          }
+        ]
+      },
+      juegos: {
+        commandTitle: "/portafolio/juegos",
+        categories: [
+          {
+            name: "Categoria 01 // Proyectos Jugables y Pruebas",
+            items: [
+              {
+                type: "image",
+                src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='450' height='300' viewBox='0 0 450 300'%3E%3Crect width='450' height='300' fill='%2314532d'/%3E%3Ctext x='225' y='155' font-family='monospace' font-size='15' font-weight='bold' fill='%2386efac' text-anchor='middle'%3E[CAPTURA JUEGO 01]%3C/text%3E%3C/svg%3E",
+                caption: "Exploracion en pasillos y atmosfera.",
+                tilt: "-1.8deg"
+              },
+              {
+                type: "image",
+                src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='320' viewBox='0 0 400 320'%3E%3Crect width='400' height='320' fill='%23064e3b'/%3E%3Ctext x='200' y='165' font-family='monospace' font-size='15' font-weight='bold' fill='%236ee7b7' text-anchor='middle'%3E[GIF GAMEPLAY]%3C/text%3E%3C/svg%3E",
+                caption: "Sistema de dialogos y fisicas.",
+                tilt: "2deg"
+              }
+            ]
+          }
+        ]
+      },
+      musica: {
+        commandTitle: "/portafolio/musica",
+        categories: [
+          {
+            name: "Categoria 01 // Pistas y Experimentos",
+            items: [
+              {
+                type: "image",
+                src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Crect width='360' height='360' fill='%234c0519'/%3E%3Ctext x='180' y='185' font-family='monospace' font-size='15' font-weight='bold' fill='%23fda4af' text-anchor='middle'%3E[PORTADA PISTA 01]%3C/text%3E%3C/svg%3E",
+                caption: "Cinta de sintetizadores ambientales.",
+                tilt: "-2deg"
+              },
+              {
+                type: "image",
+                src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='280' viewBox='0 0 440 280'%3E%3Crect width='440' height='280' fill='%233b0764'/%3E%3Ctext x='220' y='145' font-family='monospace' font-size='15' font-weight='bold' fill='%23e9d5ff' text-anchor='middle'%3E[ONDA DE AUDIO]%3C/text%3E%3C/svg%3E",
+                caption: "Tema principal para menu.",
+                tilt: "1.8deg"
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    const DRAWINGS_FOLDERS = {
+      animado: {
+        title: "Carpeta: Arte Animado",
+        items: [
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='500' viewBox='0 0 700 500'%3E%3Crect width='700' height='500' fill='%231e1b4b'/%3E%3Ctext x='350' y='255' font-family='monospace' font-size='22' font-weight='bold' fill='%23c7d2fe' text-anchor='middle'%3E[ARTE ANIMADO 01]%3C/text%3E%3C/svg%3E",
+            caption: "Ciclo de animacion cuadro por cuadro",
+            hasClippy: true,
+            clippyComment: "Este se hizo cuadro por cuadro sin interpolacion."
+          },
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='500' viewBox='0 0 700 500'%3E%3Crect width='700' height='500' fill='%2331102f'/%3E%3Ctext x='350' y='255' font-family='monospace' font-size='22' font-weight='bold' fill='%23fbcfe8' text-anchor='middle'%3E[ARTE ANIMADO 02]%3C/text%3E%3C/svg%3E",
+            caption: "Prueba de luces y movimiento",
+            hasClippy: false
+          },
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='500' viewBox='0 0 700 500'%3E%3Crect width='700' height='500' fill='%230f172a'/%3E%3Ctext x='350' y='255' font-family='monospace' font-size='22' font-weight='bold' fill='%23a5f3fc' text-anchor='middle'%3E[ARTE ANIMADO 03]%3C/text%3E%3C/svg%3E",
+            caption: "Boceto en movimiento",
+            hasClippy: true,
+            clippyComment: "Puedes meter todos los dibujos que quieras en esta carpeta desde el codigo."
+          }
+        ]
+      },
+      furry: {
+        title: "Carpeta: Arte Furry",
+        items: [
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='500' viewBox='0 0 700 500'%3E%3Crect width='700' height='500' fill='%233b0764'/%3E%3Ctext x='350' y='255' font-family='monospace' font-size='22' font-weight='bold' fill='%23f3e8ff' text-anchor='middle'%3E[ARTE FURRY 01]%3C/text%3E%3C/svg%3E",
+            caption: "Ilustracion de personaje",
+            hasClippy: true,
+            clippyComment: "Me gusta mucho como quedo el sombreado en este."
+          },
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='500' viewBox='0 0 700 500'%3E%3Crect width='700' height='500' fill='%234c0519'/%3E%3Ctext x='350' y='255' font-family='monospace' font-size='22' font-weight='bold' fill='%23ffe4e6' text-anchor='middle'%3E[ARTE FURRY 02]%3C/text%3E%3C/svg%3E",
+            caption: "Hoja de referencia",
+            hasClippy: false
+          }
+        ]
+      },
+      juegos: {
+        title: "Carpeta: Arte en Juegos",
+        items: [
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='500' viewBox='0 0 700 500'%3E%3Crect width='700' height='500' fill='%23052e16'/%3E%3Ctext x='350' y='255' font-family='monospace' font-size='22' font-weight='bold' fill='%23bbf7d0' text-anchor='middle'%3E[ARTE EN JUEGOS 01]%3C/text%3E%3C/svg%3E",
+            caption: "Sprites y escenarios para juego",
+            hasClippy: true,
+            clippyComment: "Estos graficos se usaron directo dentro del motor."
+          },
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='500' viewBox='0 0 700 500'%3E%3Crect width='700' height='500' fill='%23172554'/%3E%3Ctext x='350' y='255' font-family='monospace' font-size='22' font-weight='bold' fill='%23bfdbfe' text-anchor='middle'%3E[ARTE EN JUEGOS 02]%3C/text%3E%3C/svg%3E",
+            caption: "Arte conceptual de interfaz",
+            hasClippy: false
+          }
+        ]
+      }
+    };
+
+    /* ==========================================================================
+       5. RELOJ
+       ========================================================================== */
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('win-clock').textContent = timeStr;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    /* ==========================================================================
+       6. SEGUIMIENTO DE CURSOR PERSONALIZADO Y DE LOS OJOS DEL BOYKISSER
+       ========================================================================== */
+    const customCursorEl = document.getElementById('custom-roblox-cursor');
+
+    document.addEventListener('mousemove', (e) => {
+      if (customCursorEl) {
+        customCursorEl.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      }
+
+      const stage = document.getElementById('boykisser-stage');
+      if (!stage || document.getElementById('page-about').classList.contains('hidden')) return;
+
+      const rect = stage.getBoundingClientRect();
+      const pivotScreenX = rect.left + (rect.width * (BOYKISSER_CONFIG.pivotX / 100));
+      const pivotScreenY = rect.top + (rect.height * (BOYKISSER_CONFIG.pivotY / 100));
+
+      const deltaX = e.clientX - pivotScreenX;
+      const deltaY = e.clientY - pivotScreenY;
+      const angle = Math.atan2(deltaY, deltaX);
+
+      const factor = Math.min(1, Math.hypot(deltaX, deltaY) / 220);
+      const offsetX = Math.cos(angle) * BOYKISSER_CONFIG.maxOffsetX * factor;
+      const offsetY = Math.sin(angle) * BOYKISSER_CONFIG.maxOffsetY * factor;
+
+      applyBoykisserPivot(offsetX, offsetY);
+    });
+
+    /* ==========================================================================
+       7. FRASES DE CLIPPY Y KYOMU
+       ========================================================================== */
+    const clippyQuotes = [
+      "Estas ventanas guardan momentos que no quiero olvidar. Puedes hacer clic aqui si quieres leer otro comentario.",
+      "Si vas a la pestana Portafolio vas a encontrar la consola con el resto de cosas, como trabajos y arte.",
+      "No sientes nostalgia por epocas que nunca viviste? es raro, se siente como un sueño que quieres ver siempre pero no recuerdas como era",
+      "Yo que tu tendria cuidado con las palabras raras en el diario de abajo...",
+      "Haz pensado en que los ciervos son muy atacados en la naturaleza, su carne debe ser deliciosa, y lo es segun mis busquedas, pero si ale se entera que dije esto...",
+      "Hay carne que no vale la pena probar, y hay cosas que mejor hay que ocultar sabes?"
+    ];
+    let clippyIdx = 0;
+
+    function nextClippyQuote() {
+      clippyIdx = (clippyIdx + 1) % clippyQuotes.length;
+      document.getElementById('clippy-quote-main').textContent = `"${clippyQuotes[clippyIdx]}"`;
+    }
+
+    const kyomuQuotes = [
+      "Aqui arriba todo se siente calmado, como flotar en agua tibia. pero siento que el suelo no es tan firme ahora...",
+      "Me gusta quedarme mirando el fondo moverse hacia la esquina.",
+      "algo anda mal...",
+      "siento que en mi cabeza todo tiene sentido aunque a veces no es asi",
+      "hay algo raro en algunos textos, talvez te saquen de onda..."
+    ];
+    let kyomuIdx = 0;
+
+    function nextKyomuQuote() {
+      kyomuIdx = (kyomuIdx + 1) % kyomuQuotes.length;
+      document.getElementById('kyomu-quote-main').textContent = `"${kyomuQuotes[kyomuIdx]}"`;
+    }
+
+    /* ==========================================================================
+       8. EVENTO DE LOS BACKROOMS Y KYOMU OSCURO QUIETO
+       ========================================================================== */
+    function triggerBackroomsEvent() {
+      applyKyomuBackroomsLayout();
+      const overlay = document.getElementById('backrooms-overlay');
+      const dialog = document.getElementById('kyomu-exist-dialog');
+      dialog.classList.add('hidden');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function playRetroGlitchSound() {
+      const customAudio = document.getElementById('custom-backrooms-sound');
+      if (customAudio && customAudio.src) {
+        customAudio.currentTime = 0;
+        customAudio.play().catch(() => {});
+        return;
+      }
+
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(140, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 0.35);
+
+        gain.gain.setValueAtTime(0.25, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start();
+        osc.stop(ctx.currentTime + 0.4);
+      } catch (err) {
+        console.warn("Audio bloqueado:", err);
+      }
+    }
+
+    let backroomsTimeout = null;
+    function triggerKyomuExistentialCrisis() {
+      const dialog = document.getElementById('kyomu-exist-dialog');
+      if (!dialog.classList.contains('hidden')) return;
+
+      dialog.classList.remove('hidden');
+
+      clearTimeout(backroomsTimeout);
+      backroomsTimeout = setTimeout(() => {
+        playRetroGlitchSound();
+        setTimeout(() => {
+          document.getElementById('backrooms-overlay').classList.add('hidden');
+          document.getElementById('backrooms-overlay').classList.remove('flex');
+          dialog.classList.add('hidden');
+        }, 450);
+      }, 1000);
+    }
+
+    /* ==========================================================================
+       9. TRANSICIÓN PROGRESIVA DE FONDO ENTRE PÁGINAS (SIN PARPADEO BLANCO)
+       ========================================================================== */
+    function setBackgroundTheme(theme) {
+      const layerDream = document.getElementById('bg-layer-dreamcore');
+      const layerPort = document.getElementById('bg-layer-portfolio');
+      const layerDraw = document.getElementById('bg-layer-drawings');
+
+      if (theme === 'dreamcore') {
+        layerDream.style.opacity = '1';
+        layerPort.style.opacity = '0';
+        layerDraw.style.opacity = '0';
+        document.body.style.backgroundColor = '#f4f3ff';
+      } else if (theme === 'portfolio') {
+        layerDream.style.opacity = '0';
+        layerPort.style.opacity = '1';
+        layerDraw.style.opacity = '0';
+        document.body.style.backgroundColor = '#090c0f';
+      } else if (theme === 'drawings') {
+        layerDream.style.opacity = '0';
+        layerPort.style.opacity = '0';
+        layerDraw.style.opacity = '1';
+        document.body.style.backgroundColor = '#0d1017';
+      }
+    }
+
+    function switchPage(page) {
+      const aboutPage = document.getElementById('page-about');
+      const portfolioPage = document.getElementById('page-portfolio');
+      const socialsPage = document.getElementById('page-socials');
+      const statusLabel = document.getElementById('system-mode-label');
+      const statusLed = document.getElementById('status-led');
+
+      const navAbout = document.getElementById('nav-about');
+      const navPortfolio = document.getElementById('nav-portfolio');
+      const navSocials = document.getElementById('nav-socials');
+
+      closePortfolioSubView();
+
+      // Reset botones del header
+      [navAbout, navPortfolio, navSocials].forEach(btn => btn.classList.remove('bg-white'));
+      [aboutPage, portfolioPage, socialsPage].forEach(sec => sec.classList.add('hidden'));
+
+      if (page === 'about') {
+        setBackgroundTheme('dreamcore');
+        document.body.classList.remove('overflow-hidden');
+        aboutPage.classList.remove('hidden');
+        statusLabel.textContent = "SESION: DREAMCORE";
+        statusLed.className = "w-2.5 h-2.5 bg-emerald-600 border border-black inline-block transition-colors duration-500";
+        navAbout.classList.add('bg-white');
+      } else if (page === 'portfolio') {
+        setBackgroundTheme('portfolio');
+        document.body.classList.add('overflow-hidden');
+        portfolioPage.classList.remove('hidden');
+        statusLabel.textContent = "SESION: CONSOLA";
+        statusLed.className = "w-2.5 h-2.5 bg-amber-500 border border-black inline-block transition-colors duration-500";
+        navPortfolio.classList.add('bg-white');
+        setTimeout(() => document.getElementById('terminal-input').focus(), 60);
+      } else if (page === 'socials') {
+        setBackgroundTheme('dreamcore');
+        document.body.classList.remove('overflow-hidden');
+        socialsPage.classList.remove('hidden');
+        statusLabel.textContent = "SESION: REDES";
+        statusLed.className = "w-2.5 h-2.5 bg-indigo-600 border border-black inline-block transition-colors duration-500";
+        navSocials.classList.add('bg-white');
+      }
+    }
+
+    /* ==========================================================================
+       10. TERMINAL Y VISTA PREVIA AL HOVER
+       ========================================================================== */
+    function previewCommand(cmdKey) {
+      const data = COMMAND_PREVIEWS[cmdKey];
+      if (!data) return;
+
+      const imgEl = document.getElementById('preview-win-img');
+      document.getElementById('preview-win-title').textContent = data.title;
+      imgEl.src = data.img;
+      document.getElementById('preview-win-heading').textContent = data.heading;
+      document.getElementById('preview-win-desc').textContent = data.desc;
+
+      imgEl.classList.remove('preview-flash');
+      void imgEl.offsetWidth;
+      imgEl.classList.add('preview-flash');
+    }
+
+    function printTerminalLine(text, isCommand = false) {
+      const output = document.getElementById('terminal-output');
+      const p = document.createElement('p');
+      p.className = isCommand ? "text-white font-bold" : "text-[#6ee7b7]";
+      p.textContent = text;
+      output.appendChild(p);
+      output.scrollTop = output.scrollHeight;
+    }
+
+    function handleTerminalCommand(e) {
+      e.preventDefault();
+      const input = document.getElementById('terminal-input');
+      const rawCmd = input.value.trim().toLowerCase();
+      if (!rawCmd) return;
+
+      printTerminalLine(`C:\DEV> ${input.value}`, true);
+      input.value = "";
+
+      const normalized = rawCmd.replace(/\s+/g, '');
+      executeCommand(normalized);
+    }
+
+    function executeCommand(cmd) {
+      if (cmd === 'help' || cmd === 'ayuda') {
+        printTerminalLine("Comandos: modelaje3d, dibujos, juegos, musica, clear, salir");
+        return;
+      }
+      if (cmd === 'clear' || cmd === 'cls') {
+        document.getElementById('terminal-output').innerHTML = "";
+        return;
+      }
+      if (cmd === 'salir' || cmd === 'exit') {
+        switchPage('about');
+        return;
+      }
+
+      if (cmd === 'dibujos') {
+        printTerminalLine("> Abriendo explorador de carpetas de dibujos...");
+        openDrawingsGallery();
+        return;
+      }
+
+      if (SCATTERED_SECTIONS[cmd]) {
+        printTerminalLine(`> Abriendo ${cmd}...`);
+        openScatteredSection(cmd);
+        return;
+      }
+
+      printTerminalLine(`'${cmd}' no se reconoce como comando. Escribe 'help' para ver opciones.`);
+    }
+
+    /* ==========================================================================
+       11. SUB-VISTAS DEL PORTAFOLIO (SIN SHADER CRT)
+       ========================================================================== */
+    function closePortfolioSubView() {
+      document.getElementById('portfolio-scattered-view').classList.add('hidden');
+      document.getElementById('portfolio-drawings-crt').classList.add('hidden');
+      closeDrawingViewer();
+      if (!document.getElementById('page-portfolio').classList.contains('hidden')) {
+        setBackgroundTheme('portfolio');
+      }
+    }
+
+    function openScatteredSection(sectionKey) {
+      const sectionData = SCATTERED_SECTIONS[sectionKey];
+      if (!sectionData) return;
+
+      document.getElementById('scattered-page-title').textContent = sectionData.commandTitle;
+      const container = document.getElementById('scattered-content-container');
+      container.innerHTML = "";
+
+      sectionData.categories.forEach((cat) => {
+        const catBlock = document.createElement('div');
+        catBlock.className = "space-y-6";
+
+        const title = document.createElement('h3');
+        title.className = "text-lg sm:text-xl font-code font-bold text-emerald-300 border-l-4 border-emerald-400 pl-3";
+        title.textContent = cat.name;
+        catBlock.appendChild(title);
+
+        const grid = document.createElement('div');
+        grid.className = "flex flex-wrap items-center justify-around gap-8 sm:gap-12 pt-2";
+
+        cat.items.forEach((item, idx) => {
+          const itemWrapper = document.createElement('div');
+          itemWrapper.className = "scattered-item max-w-xs sm:max-w-sm flex flex-col items-start gap-2";
+          itemWrapper.style.transform = `rotate(${item.tilt || '0deg'})`;
+          itemWrapper.style.animationDelay = `${idx * 0.08}s`;
+
+          if (item.type === 'video') {
+            if (item.src) {
+              const video = document.createElement('video');
+              video.src = item.src;
+              video.controls = true;
+              video.loop = true;
+              video.className = "w-full shadow-2xl";
+              itemWrapper.appendChild(video);
+            } else {
+              const vidPlaceholder = document.createElement('div');
+              vidPlaceholder.className = "w-72 sm:w-80 h-48 bg-gray-900 border border-dashed border-emerald-400 flex flex-col items-center justify-center p-4 text-center";
+              vidPlaceholder.innerHTML = `
+                <span class="font-code text-xs text-emerald-300 font-bold">[ESPACIO PARA VIDEO]</span>
+                <span class="font-code text-[11px] text-gray-200 mt-1">Pon la ruta de tu .mp4 en SCATTERED_SECTIONS</span>
+              `;
+              itemWrapper.appendChild(vidPlaceholder);
+            }
+          } else {
+            const img = document.createElement('img');
+            img.src = item.src;
+            img.alt = item.caption;
+            img.className = "w-full h-auto shadow-[0_12px_30px_rgba(0,0,0,0.85)]";
+            itemWrapper.appendChild(img);
+          }
+
+          const desc = document.createElement('p');
+          desc.className = "font-code font-bold text-xs sm:text-sm text-white bg-black/90 px-2.5 py-1 border border-gray-700";
+          desc.textContent = `// ${item.caption}`;
+          itemWrapper.appendChild(desc);
+
+          grid.appendChild(itemWrapper);
+        });
+
+        catBlock.appendChild(grid);
+        container.appendChild(catBlock);
+      });
+
+      document.getElementById('portfolio-scattered-view').classList.remove('hidden');
+    }
+
+    /* ==========================================================================
+       12. MODO DIBUJOS (VENTANA WIN98 INTEGRADA CON LA ESTÉTICA DEL SITIO)
+       ========================================================================== */
+    let currentFolderKey = null;
+    let currentDrawingIndex = 0;
+
+    function openDrawingsGallery() {
+      setBackgroundTheme('drawings');
+      const galleryRoot = document.getElementById('portfolio-drawings-crt');
+      galleryRoot.classList.remove('hidden');
+    }
+
+    function openDrawingFolder(folderKey) {
+      const folder = DRAWINGS_FOLDERS[folderKey];
+      if (!folder || folder.items.length === 0) return;
+
+      currentFolderKey = folderKey;
+      currentDrawingIndex = 0;
+
+      document.getElementById('viewer-folder-title').textContent = folder.title;
+      document.getElementById('drawing-viewer-window').classList.remove('hidden');
+      renderCurrentDrawing();
+    }
+
+    function closeDrawingViewer() {
+      document.getElementById('drawing-viewer-window').classList.add('hidden');
+      currentFolderKey = null;
+    }
+
+    function changeDrawing(direction) {
+      if (!currentFolderKey) return;
+      const items = DRAWINGS_FOLDERS[currentFolderKey].items;
+      currentDrawingIndex = (currentDrawingIndex + direction + items.length) % items.length;
+      renderCurrentDrawing();
+    }
+
+    function renderCurrentDrawing() {
+      const items = DRAWINGS_FOLDERS[currentFolderKey].items;
+      const current = items[currentDrawingIndex];
+
+      document.getElementById('viewer-current-img').src = current.src;
+      document.getElementById('viewer-img-caption').textContent = current.caption;
+      document.getElementById('viewer-img-counter').textContent = `${currentDrawingIndex + 1} / ${items.length}`;
+
+      const clippyBox = document.getElementById('viewer-clippy-box');
+      if (current.hasClippy) {
+        document.getElementById('viewer-clippy-text').textContent = current.clippyComment || "Detalle interesante.";
+        clippyBox.classList.remove('hidden');
+      } else {
+        clippyBox.classList.add('hidden');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!currentFolderKey) return;
+      if (e.key === 'ArrowRight') {
+        changeDrawing(1);
+      } else if (e.key === 'ArrowLeft') {
+        changeDrawing(-1);
+      } else if (e.key === 'Escape') {
+        closeDrawingViewer();
+      }
+    });
+  </script>
+</body>
+</html>
